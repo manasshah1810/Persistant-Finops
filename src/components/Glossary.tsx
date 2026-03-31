@@ -50,31 +50,31 @@ export function Glossary() {
     ];
 
     return (
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 lg:p-8 space-y-8 shadow-sm">
-            <div className="flex items-center gap-4 border-b border-slate-100 pb-6">
-                <div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center border border-blue-100">
-                    <BookOpen className="text-blue-600" size={24} />
+        <div className="bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-6 lg:p-8 space-y-8 shadow-sm">
+            <div className="flex items-center gap-4 border-b border-[var(--card-border)] pb-6">
+                <div className="w-12 h-12 bg-[var(--primary)]/10 rounded-2xl flex items-center justify-center border border-[var(--primary)]/20">
+                    <BookOpen className="text-[var(--primary)]" size={24} />
                 </div>
                 <div>
-                    <h2 className="text-xl font-bold text-slate-900 tracking-widest uppercase">System Glossary</h2>
-                    <p className="text-sm text-slate-500 mt-1">Detailed documentation for features, data structures, and AI models.</p>
+                    <h2 className="text-xl font-bold text-[var(--foreground)] tracking-widest uppercase">System Glossary</h2>
+                    <p className="text-sm text-[var(--muted)] mt-1">Detailed documentation for features, data structures, and AI models.</p>
                 </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-12">
                 {sections.map((section, idx) => (
                     <div key={idx} className="space-y-6">
-                        <h3 className="text-lg font-bold text-slate-900 uppercase tracking-widest flex items-center gap-3">
-                            <div className="p-2 bg-slate-50 rounded-lg border border-slate-100">
+                        <h3 className="text-lg font-bold text-[var(--foreground)] uppercase tracking-widest flex items-center gap-3">
+                            <div className="p-2 bg-[var(--sidebar-hover)] rounded-lg border border-[var(--card-border)]">
                                 {section.icon}
                             </div>
                             {section.title}
                         </h3>
                         <div className="space-y-4">
                             {section.items.map((item, itemIdx) => (
-                                <div key={itemIdx} className="bg-slate-50/50 p-5 rounded-2xl border border-slate-100 hover:border-blue-200 transition-all group">
-                                    <h4 className="text-xs font-black text-blue-600 uppercase tracking-[0.15em] mb-2">{item.term}</h4>
-                                    <p className="text-sm text-slate-600 leading-relaxed font-medium">{item.desc}</p>
+                                <div key={itemIdx} className="bg-[var(--sidebar-hover)]/30 p-5 rounded-2xl border border-[var(--card-border)] hover:border-[var(--primary)]/30 transition-all group">
+                                    <h4 className="text-xs font-black text-[var(--primary)] uppercase tracking-[0.15em] mb-2">{item.term}</h4>
+                                    <p className="text-sm text-[var(--muted)] leading-relaxed font-medium group-hover:text-[var(--foreground)] transition-colors">{item.desc}</p>
                                 </div>
                             ))}
                         </div>
@@ -84,3 +84,4 @@ export function Glossary() {
         </div>
     );
 }
+

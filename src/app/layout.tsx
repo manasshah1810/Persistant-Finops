@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Persistant Finops : ML Attribution System",
   description: "Enterprise-Scale Cloud AI Model Attribution & Chargeback Dashboard",
   icons: {
-    icon: "/Persistent_Systems_Logo.svg.png",
+    icon: "/Final Logo.png",
   },
 };
 

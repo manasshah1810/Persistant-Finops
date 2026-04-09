@@ -17,6 +17,7 @@ import { Wallet, PieChart, AlertCircle, Server, Database, LayoutDashboard, BarCh
 import { UploadPage } from '@/components/UploadPage';
 import { useTheme } from '@/components/ThemeProvider';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { BRAND_CONFIG, getBrand } from '@/config/branding';
 
 interface CloudBillRow {
   UsageStartDate: string;
@@ -34,6 +35,9 @@ interface AttributionMapRow {
 }
 
 export default function Dashboard() {
+  const currentBrand = getBrand();
+  // ... (keeping only one brand variable in scope)
+
   const [cloudBill, setCloudBill] = useState<CloudBillRow[]>([]);
   const [attributionMap, setAttributionMap] = useState<AttributionMapRow[]>([]);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -804,16 +808,26 @@ export default function Dashboard() {
       >
         <div className="p-6 flex items-center gap-4">
           <div className="flex-shrink-0">
-            <img
-              src="/Final Logo.png"
-              className="w-12 h-12 object-contain"
-              alt="Persistant Finops Logo"
-            />
+            {currentBrand.logoSrc ? (
+              <img
+                src={currentBrand.logoSrc}
+                alt={`${currentBrand.name} logo`}
+                className="w-12 h-12 rounded object-contain"
+              />
+            ) : (
+              <div className="w-12 h-12 flex items-center justify-center bg-[var(--primary)] rounded font-black text-sm text-white">
+                {currentBrand.logoText || "FO"}
+              </div>
+            )}
           </div>
           {isSidebarOpen && (
             <div className="flex flex-col">
-              <span className="font-black text-sm tracking-[0.1em] text-[var(--foreground)] uppercase leading-none">Persistant Finops</span>
-              <span className="font-bold text-[8px] tracking-[0.2em] text-[var(--primary)] uppercase mt-1">ML Attribution System</span>
+              <span className="font-black text-sm tracking-[0.1em] text-[var(--foreground)] uppercase leading-none">
+                {currentBrand.name.split(' ')[0]}
+              </span>
+              <span className="font-bold text-[8px] tracking-[0.2em] text-[var(--primary)] uppercase mt-1">
+                {currentBrand.subtitle || "ML Attribution System"}
+              </span>
             </div>
           )}
         </div>

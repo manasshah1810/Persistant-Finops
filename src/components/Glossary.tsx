@@ -44,7 +44,7 @@ export function Glossary() {
                 { term: "Core Models", desc: "The system primarily tracks Large Language Models (LLMs) including GPT-4-Turbo (OpenAI), Claude-3-Opus (Anthropic), and Llama-3-70B (Meta/Open-Source)." },
                 { term: "API Integration", desc: "Resource usage is tracked via API calls to various providers. The cost data reflects token consumption and hosting fees for these models." },
                 { term: "Model Families", desc: "Models are grouped into families to analyze cost efficiency at a higher abstraction layer (e.g., comparing Open-Source Llama families vs. Proprietary GPT families)." },
-                { term: "Persistant Finops Assistant", desc: "Built with tailored RAG (Retrieval Augmented Generation) to answer natural language queries about this specific dashboard's metrics." }
+                { term: "FinOps Assistant", desc: "Built with tailored RAG (Retrieval Augmented Generation) to answer natural language queries about this specific dashboard's metrics." }
             ]
         }
     ];

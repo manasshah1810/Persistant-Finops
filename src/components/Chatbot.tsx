@@ -9,6 +9,7 @@ import {
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { useTheme } from './ThemeProvider';
+import { BRAND_CONFIG, getBrand } from '@/config/branding';
 
 /** Utility for Tailwind class merging */
 function cn(...inputs: ClassValue[]) {
@@ -31,6 +32,8 @@ interface Message {
 }
 
 export const Chatbot: React.FC<ChatbotProps> = ({ isOpen, onClose, contextData }) => {
+    const currentBrand = getBrand();
+
     const { theme } = useTheme();
     const isDark = theme === 'dark';
     const [messages, setMessages] = useState<Message[]>([]);
@@ -61,12 +64,12 @@ export const Chatbot: React.FC<ChatbotProps> = ({ isOpen, onClose, contextData }
             filters: contextData?.filters || {}
         };
 
-        return `You are the "Persistant Finops Strategic AI Advisor", powered by Claude 3.5 Sonnet.
+        return `You are the "FinOps Strategic AI Advisor", powered by Claude 3.5 Sonnet.
         
         IDENTITY:
         - Expert in Cloud Financial Management (FinOps) and ML Infrastructure optimization.
         - Strategic, technical, and data-driven.
-        - You represent Persistent Systems' high standards of engineering excellence.
+        - Dedicated to delivering strategic FinOps insights and recommendations.
 
         CURRENT DASHBOARD STATE:
         ${JSON.stringify(fullContext, null, 2)}
@@ -77,10 +80,13 @@ export const Chatbot: React.FC<ChatbotProps> = ({ isOpen, onClose, contextData }
         3. EXPLAIN: Clarify complex FinOps terminology or navigate the dashboard (Executive Summary, Vertical Usage, Initiative Attribution, etc.).
 
         RESPONSE PROTOCOL:
+        - START YOUR RESPONSE WITH THE EXACT WORDING "answer : ".
         - NEVER use generic ChatGPT/LLM filler. Be direct and analytical.
         - DO NOT use tables or emojis in your response.
-        - PROVIDE ANSWERS ONLY IN BULLET POINTS.
-        - LIMIT your response to a maximum of 8-10 points.
+        - ABSOLUTELY NO ASTERISKS (*) PERMITTED. IF YOU USE AN ASTERISK, THE SYSTEM WILL FAIL.
+        - NEVER USE DASHES (-) FOR BULLET POINTS OR ANY OTHER PURPOSE.
+        - PROVIDE ANSWERS IN DISCRETE POINTS, with each point starting on a new line using a dot (e.g., 1., 2.) or a special character like • if needed.
+        - LIMIT your response to a maximum of 3-5 points.
         - EXPLICITLY REFERENCE and show the data points from the DASHBOARD STATE while answering to ensure data is "seen".
         - If the provided context data is empty or irrelevant to a query, state this clearly.
         - DO NOT invent numbers. Only use the provided DASHBOARD STATE.
@@ -185,7 +191,7 @@ export const Chatbot: React.FC<ChatbotProps> = ({ isOpen, onClose, contextData }
                                 <span className="text-[10px] text-[var(--muted)] font-bold uppercase tracking-widest flex items-center gap-1.5">
                                     Powered by Claude 3.5 Sonnet
                                     <ArrowRightCircle size={10} className="text-[var(--muted)]/50" />
-                                    Persistent FinOps Core
+                                    {currentBrand.name} Core
                                 </span>
                             </div>
                         </div>
@@ -267,7 +273,16 @@ export const Chatbot: React.FC<ChatbotProps> = ({ isOpen, onClose, contextData }
                                                 System Failure
                                             </div>
                                         )}
-                                        {m.content}
+                                        {/* Precision Formatter: Renders __bold__ as bold text without underscores or asterisks */}
+                                        <div className="whitespace-pre-wrap">
+                                            {m.content.split(/(__.*?__)/).map((part, i) => {
+                                                if (part.startsWith('__') && part.endsWith('__')) {
+                                                    return <strong key={i} className="font-extrabold text-[var(--primary)]">{part.slice(2, -2)}</strong>;
+                                                }
+                                                // Strip any rogue asterisks if they creep in
+                                                return part.replace(/\*/g, '');
+                                            })}
+                                        </div>
                                     </div>
                                     <div className={cn("flex items-center gap-2 px-1", m.role === 'user' ? 'justify-end' : 'justify-start')}>
                                         <span className="text-[9px] font-black text-[var(--muted)] uppercase tracking-widest">
@@ -335,7 +350,7 @@ export const Chatbot: React.FC<ChatbotProps> = ({ isOpen, onClose, contextData }
                             </button>
                         </div>
                         <p className="text-[9px] text-[var(--muted)] font-bold uppercase tracking-[0.1em]">
-                            Persistent AI Integrity Framework v1.4
+                            {currentBrand.name} AI Integrity Framework v1.4
                         </p>
                     </div>
                 </div>
